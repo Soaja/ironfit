@@ -312,13 +312,16 @@ export function isPlaceholder(value: string | undefined): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Team. Names, roles, bios and certifications are placeholders until the gym
-// sends the real data. `tags` drive the quiz matching (lib/recommend.ts).
+// Team, left to right as in the photos. Names are real (from the gym, Dec
+// 2026). Roles, specialties, bios and quiz tags are PROVISIONAL (written by
+// us, to be confirmed or rewritten by each trainer). Certifications and
+// Instagram stay placeholders: never invent them (not shown until real).
+// `tags` drive the quiz matching (lib/recommend.ts).
 // ---------------------------------------------------------------------------
 export type QuizGoal = "dimagrimento" | "forza" | "ipertrofia" | "benessere";
 export type QuizExperience = "principiante" | "intermedio" | "esperto";
 export type QuizPreference = "sala" | "functional" | "personal" | "pilates";
-export type TeamTag = QuizGoal | QuizExperience | "tonificazione" | "functional" | "resistenza";
+export type TeamTag = QuizGoal | QuizExperience | "tonificazione" | "functional" | "resistenza" | "pilates";
 
 export type Trainer = {
   id: string;
@@ -336,10 +339,6 @@ export type Trainer = {
 };
 
 const trainerPlaceholders = {
-  name: "[NOME]",
-  role: "[RUOLO]",
-  specialty: "[SPECIALITÀ]",
-  bio: "[BIO, max 160 caratteri]",
   certifications: ["[CERTIFICAZIONE]"],
   instagram: "[INSTAGRAM]",
 };
@@ -347,12 +346,20 @@ const trainerPlaceholders = {
 export const team: Trainer[] = [
   {
     id: "trainer-01",
+    name: "Gloria",
+    role: "Personal trainer",
+    specialty: "Dimagrimento e tonificazione",
+    bio: "Ti segue dal primo giorno: tecnica pulita, carichi giusti e un programma che puoi seguire davvero, anche se parti da zero.",
     ...trainerPlaceholders,
     tags: ["dimagrimento", "tonificazione", "principiante"],
     portrait: { src: "/images/team/trainer-01.jpg", focus: "50% 18%" },
   },
   {
     id: "trainer-02",
+    name: "Francesco",
+    role: "Head coach",
+    specialty: "Forza e ipertrofia",
+    bio: "Programmi di forza e massa per chi si allena sul serio. Progressione chiara, tecnica curata e nessuna scorciatoia.",
     ...trainerPlaceholders,
     tags: ["forza", "ipertrofia", "esperto"],
     portrait: { src: "/images/team/trainer-02.jpg", focus: "50% 18%" },
@@ -360,6 +367,10 @@ export const team: Trainer[] = [
   },
   {
     id: "trainer-03",
+    name: "Angelo",
+    role: "Coach functional",
+    specialty: "Functional e resistenza",
+    bio: "Guida le lezioni di functional: allenamenti intensi, sempre diversi, scalati sul tuo livello. Fiato e forza insieme.",
     ...trainerPlaceholders,
     tags: ["functional", "resistenza", "intermedio"],
     portrait: { src: "/images/team/trainer-03.jpg", focus: "50% 18%" },
@@ -367,6 +378,10 @@ export const team: Trainer[] = [
   },
   {
     id: "trainer-04",
+    name: "Simone",
+    role: "Personal trainer",
+    specialty: "Sala pesi e ipertrofia",
+    bio: "In sala pesi ti aiuta a costruire muscolo con metodo: esercizi giusti, volume giusto, progressi che vedi.",
     ...trainerPlaceholders,
     tags: ["ipertrofia", "principiante", "intermedio"],
     portrait: { src: "/images/team/trainer-04.jpg", focus: "50% 18%" },
@@ -374,8 +389,12 @@ export const team: Trainer[] = [
   },
   {
     id: "trainer-05",
+    name: "Desiree",
+    role: "Coach Pilates e functional",
+    specialty: "Pilates e benessere",
+    bio: "Core, postura e movimento: lezioni curate per stare meglio e muoversi di più, al ritmo di ognuno.",
     ...trainerPlaceholders,
-    tags: ["functional", "dimagrimento", "benessere"],
+    tags: ["pilates", "functional", "benessere", "dimagrimento"],
     portrait: { src: "/images/team/trainer-05.jpg", focus: "50% 16%" },
   },
 ];

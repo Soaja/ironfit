@@ -59,7 +59,7 @@ Vedi anche `TODO.md` (dati mancanti, prossimi passi, problemi noti).
 | Trust bar | ✅ | numeri placeholder (count-up solo con numeri reali) |
 | Servizi | ✅ | pannelli desktop / carousel mobile; 7 servizi (Boxe → `/#orari?corso=boxe`) |
 | Functional + WOD | ✅ | timer 7 segmenti, WOD in gym.ts (aggiornare a mano) |
-| Team | ✅ | flip card, dati trainer placeholder |
+| Team | ✅ | flip card; nomi reali, ruoli/bio provvisori, certificazioni nascoste finché placeholder |
 | Quiz "Trova il tuo percorso" | ✅ | `lib/recommend.ts`, 48 combinazioni testate |
 | Orari | ✅ | calendario reale dal PDF "IRONFIT CORSI" (31 lezioni lun–ven: Crosstraining, Pilates, Yogalates, Boxe) |
 | Galleria | ✅ | 15 foto, lightbox |

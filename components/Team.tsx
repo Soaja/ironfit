@@ -59,13 +59,18 @@ function Back({ t }: { t: Trainer }) {
       <div className="relative flex h-full flex-col justify-end gap-4 p-5">
         <p className="font-display text-lg font-extrabold uppercase leading-none tracking-[0.02em] text-white/90">{t.name}</p>
         <p className="text-sm leading-relaxed text-white/85">{t.bio}</p>
-        <ul aria-label="Certificazioni" className="flex flex-wrap gap-1.5">
-          {t.certifications.map((c) => (
-            <li key={c} className="border border-white/25 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/85">
-              {c}
-            </li>
-          ))}
-        </ul>
+        {/* Only real certifications: nothing is shown until the gym sends them. */}
+        {t.certifications.some((c) => !isPlaceholder(c)) && (
+          <ul aria-label="Certificazioni" className="flex flex-wrap gap-1.5">
+            {t.certifications
+              .filter((c) => !isPlaceholder(c))
+              .map((c) => (
+                <li key={c} className="border border-white/25 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/85">
+                  {c}
+                </li>
+              ))}
+          </ul>
+        )}
         <div className="flex items-center gap-2">
           <a href={trainerWhatsappHref(t)} target="_blank" rel="noopener noreferrer" className="btn btn-primary tcard-link min-h-11 flex-1 px-3 text-sm">
             Allenati con {t.name}

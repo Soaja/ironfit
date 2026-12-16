@@ -13,10 +13,11 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 - [ ] Instagram (`[INSTAGRAM]`), Facebook (`[FACEBOOK]`, opzionale)
 
 ### Team (5 trainer)
-- [ ] Nome (`[NOME]`), ruolo (`[RUOLO]`), specialità (`[SPECIALITÀ]`)
-- [ ] Bio max 160 caratteri (`[BIO, max 160 caratteri]`)
-- [ ] Certificazioni (`[CERTIFICAZIONE]`), Instagram personale (`[INSTAGRAM]`)
-- [ ] Conferma dei tag del quiz per ogni trainer (attualmente provvisori)
+- [x] Nomi (sinistra → destra): Gloria, Francesco, Angelo, Simone, Desiree
+- [ ] Ruolo, specialità e bio: **provvisori** (scritti da noi), da far confermare/riscrivere a ciascuno
+- [ ] Certificazioni (`[CERTIFICAZIONE]`, nascoste finché placeholder), Instagram personale (`[INSTAGRAM]`)
+- [ ] Conferma dei tag del quiz per ogni trainer (provvisori; Desiree ha il tag `pilates`)
+- [ ] Chi tiene Boxe, Pilates e Functional? → `coach` in `schedule.classes`
 
 ### Orari
 - [x] Orari di apertura: lun–ven 8:30–22, sab 9–14, dom 9–13
