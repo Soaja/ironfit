@@ -137,8 +137,7 @@ export const gym = {
   // placeholders stay static until real data replaces them.
   stats: [
     { value: "600", unit: "m²", label: "di spazio, tra indoor e outdoor" },
-    { value: "[N]", label: "trainer qualificati" },
-    { value: "[N]", suffix: "+", label: "macchinari Panatta" },
+    { value: "5", label: "trainer qualificati" },
     { value: "7", unit: "giorni su 7", label: "aperti per te" },
   ] satisfies Stat[],
 

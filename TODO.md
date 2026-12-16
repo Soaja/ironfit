@@ -31,7 +31,7 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 
 ### Numeri (trust bar)
 - [x] 600 m² (indoor + outdoor), aperti 7 giorni su 7
-- [ ] Numero trainer, numero macchinari Panatta (`[N]`)
+- [x] 5 trainer qualificati; stat "macchinari Panatta" rimossa (scelta)
 
 ### FAQ (`[DA CONFERMARE]`)
 - [x] Certificato medico: obbligatorio (tipo non specificato: non lo scriviamo)
