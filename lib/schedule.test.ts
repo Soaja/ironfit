@@ -31,15 +31,17 @@ test("nowInZone follows Europe/Rome, not the machine clock (summer and winter ti
 
 test("openStatus (shared with the hero pill)", () => {
   assert.deepEqual(openStatus(MON_1815, gym.openingHours, TZ), { open: true, label: "Aperto ora · chiude alle 22:00" });
-  assert.deepEqual(openStatus(MON_2230, gym.openingHours, TZ), { open: false, label: "Chiuso · apre domani alle 07:00" });
-  assert.deepEqual(openStatus(SUN_1200, gym.openingHours, TZ), { open: false, label: "Chiuso · apre domani alle 07:00" });
+  assert.deepEqual(openStatus(MON_2230, gym.openingHours, TZ), { open: false, label: "Chiuso · apre domani alle 08:30" });
+  assert.deepEqual(openStatus(SUN_1200, gym.openingHours, TZ), { open: true, label: "Aperto ora · chiude alle 13:00" });
+  const sunAfternoon = new Date("2026-10-04T13:00:00Z"); // Sun 15:00
+  assert.deepEqual(openStatus(sunAfternoon, gym.openingHours, TZ), { open: false, label: "Chiuso · apre domani alle 08:30" });
   const early = new Date("2026-10-06T04:00:00Z"); // Tue 06:00
-  assert.deepEqual(openStatus(early, gym.openingHours, TZ), { open: false, label: "Chiuso · apre alle 07:00" });
+  assert.deepEqual(openStatus(early, gym.openingHours, TZ), { open: false, label: "Chiuso · apre alle 08:30" });
 });
 
 test("hoursForDay", () => {
-  assert.deepEqual(hoursForDay(gym.openingHours, 1), [{ opens: "07:00", closes: "22:00" }]);
-  assert.deepEqual(hoursForDay(gym.openingHours, 7), []);
+  assert.deepEqual(hoursForDay(gym.openingHours, 1), [{ opens: "08:30", closes: "22:00" }]);
+  assert.deepEqual(hoursForDay(gym.openingHours, 7), [{ opens: "09:00", closes: "13:00" }]);
 });
 
 test("nextClass: later today, tomorrow, after the weekend, and wrap to next week", () => {
@@ -81,7 +83,7 @@ test("formatUntil", () => {
 });
 
 test("bookingMessage", () => {
-  assert.equal(bookingMessage("Yoga", 3, "18:00"), "Ciao! Vorrei prenotare Yoga di mercoledì alle 18:00 a IRONFIT.");
+  assert.equal(bookingMessage("Pilates", 3, "18:00"), "Ciao! Vorrei prenotare Pilates di mercoledì alle 18:00 a IRONFIT.");
 });
 
 test("nextDateForDay crosses month/year boundaries", () => {
@@ -136,8 +138,9 @@ test("schedule data is valid", () => {
 test("summarizeHours groups consecutive days", async () => {
   const { summarizeHours } = await import("./schedule.ts");
   assert.deepEqual(summarizeHours(gym.openingHours), [
-    { days: "Lun–Sab", hours: "07:00–22:00" },
-    { days: "Dom", hours: "Chiuso" },
+    { days: "Lun–Ven", hours: "08:30–22:00" },
+    { days: "Sab", hours: "09:00–14:00" },
+    { days: "Dom", hours: "09:00–13:00" },
   ]);
   assert.deepEqual(
     summarizeHours([

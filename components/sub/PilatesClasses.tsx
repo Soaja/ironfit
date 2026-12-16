@@ -2,12 +2,11 @@ import { coachName, LEVEL_LABEL, schedule, whatsappHref } from "@/data/gym";
 import { bookingMessage, dayName, toMinutes } from "@/lib/schedule";
 import { WhatsAppIcon } from "../Icons";
 
-// Mind-body classes (Yogalates + Pilates) from the same schedule as the
-// homepage calendar (gym.ts), grouped by day. The gym's sheet has no plain
-// "Yoga" class.
+// Pilates + Yogalates classes from the same schedule as the homepage
+// calendar (gym.ts), grouped by day.
 const CATEGORIES = ["yogalates", "pilates"];
 
-export default function YogaClasses() {
+export default function PilatesClasses() {
   const classes = schedule.classes
     .filter((c) => CATEGORIES.includes(c.category))
     .sort((a, b) => a.day - b.day || toMinutes(a.start) - toMinutes(b.start));
@@ -21,7 +20,7 @@ export default function YogaClasses() {
   return (
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {days.map((day) => (
-        <li key={day} className="yoga-day">
+        <li key={day} className="pilates-day">
           <h3 className="font-display text-[28px] font-extrabold uppercase leading-none">{dayName(day)}</h3>
           <ul className="mt-5 grid gap-2">
             {classes
@@ -34,7 +33,7 @@ export default function YogaClasses() {
                       href={whatsappHref(bookingMessage(c.name, c.day, c.start))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="yoga-slot"
+                      className="pilates-slot"
                       style={{ borderLeftColor: color(c.category) }}
                       aria-label={`Prenota ${c.name} di ${dayName(c.day)} alle ${c.start} su WhatsApp`}
                     >

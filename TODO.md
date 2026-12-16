@@ -5,7 +5,7 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 ## Dati da chiedere al cliente
 
 ### Contatti
-- [ ] Indirizzo: via e numero civico (`contact.address.street` = `[VIA E NUMERO]`)
+- [x] Indirizzo: Via Lombardia 71, 92016 Ribera (AG)
 - [ ] Coordinate GPS (`[LAT]`, `[LNG]`) e link Google Maps (`[LINK GOOGLE MAPS]`)
 - [ ] Telefono (`[TELEFONO]`)
 - [ ] Numero WhatsApp, formato 39… (`[NUMERO WHATSAPP, formato 39...]`)
@@ -19,20 +19,23 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 - [ ] Conferma dei tag del quiz per ogni trainer (attualmente provvisori)
 
 ### Orari
-- [ ] Orari di apertura reali della sala (`gym.openingHours`, commento `[ORARI DA CONFERMARE]`)
+- [x] Orari di apertura: lun–ven 8:30–22, sab 9–14, dom 9–13
 - [x] Calendario corsi reale (PDF "IRONFIT CORSI") inserito
 - [ ] Coach e livello per ogni lezione (non presenti nel PDF) → `coach` / `level` in `schedule.classes`
-- [ ] Sabato: davvero nessun corso? (la colonna del PDF è vuota)
-- [ ] Yoga: esiste una lezione di yoga vera e propria o solo Yogalates/Pilates? (la pagina /yoga oggi mostra Yogalates + Pilates)
-- [ ] Boxe è nel calendario ma non è tra i Servizi: aggiungerla come servizio?
+- [x] Sabato (e domenica): nessun corso, confermato
+- [x] Corsi "al momento solo Pilates, Boxe e Functional": niente yoga → /yoga diventa /pilates (redirect 308), Boxe aggiunta ai Servizi
+- [ ] Yogalates (2 lezioni nel PDF, mar/gio 8:30) si fa ancora? Il cliente ha nominato solo Pilates, Boxe e Functional
+- [ ] Nutrizione: il servizio esiste davvero? Non era tra quelli nominati dal cliente
 - [ ] WOD del giorno: chi lo aggiorna e come (oggi a mano in `gym.wod`)
 
 ### Numeri (trust bar)
-- [ ] Metri quadri (`[MQ]`), numero trainer, numero macchinari Panatta, giorni di apertura (`[N]`)
+- [x] 600 m² (indoor + outdoor), aperti 7 giorni su 7
+- [ ] Numero trainer, numero macchinari Panatta (`[N]`)
 
 ### FAQ (`[DA CONFERMARE]`)
-- [ ] Certificato medico: serve? quale?
-- [ ] Abbonamento solo corsi (solo yoga / solo functional)?
+- [x] Certificato medico: obbligatorio (tipo non specificato: non lo scriviamo)
+- [ ] Abbonamento solo corsi (Functional, Pilates, Boxe)?
+- [x] Personal: lezioni private 1 a 1, confermato
 - [ ] Consulenza nutrizione: modalità e costi
 - [ ] Parcheggio vicino alla palestra?
 
@@ -49,11 +52,11 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 ### Prezzi (sezione rimossa per scelta)
 - [ ] Fascia di prezzo solo per JSON-LD (`[FASCIA DI PREZZO]`), opzionale
 
-### Pagine /yoga e /nutrizione
-- [ ] Approvare i testi editoriali (benefici yoga, "per chi è", obiettivi e focus nutrizione) in `yogaPage` / `nutritionPage`
+### Pagine /pilates e /nutrizione
+- [ ] Approvare i testi editoriali (benefici Pilates, "per chi è", obiettivi e focus nutrizione) in `yogaPage` / `nutritionPage`
 - [ ] Confermare il percorso nutrizione (3 passi) → `nutritionPage.stepsConfirmed = true`
 - [ ] Chi segue la nutrizione (nome/qualifica del professionista)? Oggi non mostrato
-- [ ] Foto reali di una lezione di yoga (le pagine oggi sono solo tipografiche)
+- [ ] Foto reali di una lezione di Pilates e di Boxe (oggi le card sono solo tipografiche)
 
 ## Prossimi passi tecnici
 1. Completare le pagine legali appena arriva il testo.

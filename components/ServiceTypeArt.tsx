@@ -1,9 +1,9 @@
 import { LED_SEGMENTS } from "./LedLines";
 
-// Typographic panel for services without a photo (Yoga, Nutrizione):
+// Typographic panel for services without a photo (Boxe, Pilates, Nutrizione):
 // huge outlined name + one ceiling-LED polygon that lights up when the
 // panel is active / in view (see .type-led in globals.css).
-export default function ServiceTypeArt({ name, tint }: { name: string; tint: "warm" | "red" }) {
+export default function ServiceTypeArt({ name, tint }: { name: string; tint: "cool" | "red" }) {
   return (
     <div className="type-art" data-tint={tint} aria-hidden="true">
       <span className="type-art-word">{name}</span>

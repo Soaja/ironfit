@@ -8,7 +8,7 @@ import { bookingMessage, buildIcs, dayName, hoursForDay, toMinutes } from "@/lib
 import { WhatsAppIcon } from "./Icons";
 
 // Weekly class calendar.
-// - Filters: toggle buttons (aria-pressed), mirrored in the URL (#orari?corso=yoga).
+// - Filters: toggle buttons (aria-pressed), mirrored in the URL (#orari?corso=pilates).
 // - ≥1024px: a real <table> (days × hours), blocks positioned by start/end.
 // - <1024px: day tabs (tabs pattern) + that day's class cards, swipe to change day.
 // Every class of every day is in the server HTML; filters/tabs only hide visually.
@@ -58,7 +58,7 @@ export default function Timetable() {
   const tabsRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
-  // #orari?corso=yoga -> filter (shared links, back/forward).
+  // #orari?corso=pilates -> filter (shared links, back/forward).
   useEffect(() => {
     const read = (initial: boolean) => {
       const m = window.location.hash.match(/^#orari\?corso=([\w-]+)/);
@@ -66,12 +66,11 @@ export default function Timetable() {
         setFilter(m[1]);
         // "#orari?corso=…" matches no element id, so scroll to the section ourselves;
         // re-align once neighbouring sections have rendered at their real height
-        // (they use content-visibility: auto).
-        if (initial) {
-          const go = () => document.getElementById("orari")?.scrollIntoView({ behavior: "instant" });
-          go();
-          window.setTimeout(go, 350);
-        }
+        // (they use content-visibility: auto). Also on hashchange: in-page links
+        // such as the Boxe service card.
+        const go = () => document.getElementById("orari")?.scrollIntoView({ behavior: "instant" });
+        go();
+        if (initial) window.setTimeout(go, 350);
       }
     };
     read(true);

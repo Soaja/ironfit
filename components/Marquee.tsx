@@ -4,7 +4,8 @@ const ITEMS = [
   "Concept2",
   "Personal trainer",
   "Functional",
-  "Yoga",
+  "Pilates",
+  "Boxe",
   "Nutrizione",
 ];
 

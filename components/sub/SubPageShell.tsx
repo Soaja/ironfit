@@ -3,7 +3,7 @@ import Footer from "../Footer";
 import Header from "../Header";
 import MobileActionBar from "../MobileActionBar";
 
-// Chrome shared by the service pages (/yoga, /nutrizione). `accent` tints the
+// Chrome shared by the service pages (/pilates, /nutrizione). `accent` tints the
 // page (LED glow, chips, numbers) so each page has its own character.
 export default function SubPageShell({ accent, children }: { accent: string; children: ReactNode }) {
   return (

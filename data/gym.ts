@@ -35,7 +35,7 @@ export type Service = {
   };
 } & (
   | { kind: "photo"; image: { src: string; alt: string; portrait?: boolean } }
-  | { kind: "type"; tint: "warm" | "red" }
+  | { kind: "type"; tint: "cool" | "red" }
 );
 
 export type WodFormat = "FOR TIME" | "AMRAP" | "EMOM";
@@ -71,7 +71,7 @@ export type Reviews = {
 // ---------------------------------------------------------------------------
 export const contact = {
   address: {
-    street: "[VIA E NUMERO]",
+    street: "Via Lombardia 71",
     city: "Ribera",
     province: "AG",
     postalCode: "92016",
@@ -105,11 +105,12 @@ export const gym = {
   priceRange: "[FASCIA DI PREZZO]",
   areaServed: ["Ribera", "Sciacca", "Agrigento"],
 
-  // [ORARI DA CONFERMARE] — example values only, used by the live status pill
-  // and the JSON-LD. Replace with the real schedule before launch.
+  // Real opening hours of the sala (from the gym, Oct 2026). Used by the live
+  // status pill, the Orari section, the FAQ and the JSON-LD.
   openingHours: [
-    { days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "07:00", closes: "22:00" },
-    { days: ["Sa"], opens: "07:00", closes: "22:00" },
+    { days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "08:30", closes: "22:00" },
+    { days: ["Sa"], opens: "09:00", closes: "14:00" },
+    { days: ["Su"], opens: "09:00", closes: "13:00" },
   ] satisfies OpeningHours[],
 
   functionalMessage: "Ciao! Vorrei provare una lezione di functional training a IRONFIT.",
@@ -135,10 +136,10 @@ export const gym = {
   // Trust bar. `value` is the number (counts up on the client when numeric);
   // placeholders stay static until real data replaces them.
   stats: [
-    { value: "[MQ]", unit: "m²", label: "di spazio per allenarti" },
+    { value: "600", unit: "m²", label: "di spazio, tra indoor e outdoor" },
     { value: "[N]", label: "trainer qualificati" },
     { value: "[N]", suffix: "+", label: "macchinari Panatta" },
-    { value: "[N]", unit: "giorni su 7", label: "aperti per te" },
+    { value: "7", unit: "giorni su 7", label: "aperti per te" },
   ] satisfies Stat[],
 
   // Google Business Profile reviews — copy the real values, NEVER estimate.
@@ -221,7 +222,7 @@ export const services: Service[] = [
     id: "personal-training",
     name: "Personal Training",
     description:
-      "Un trainer tutto per te: programma su misura, tecnica corretta, risultati che puoi misurare.",
+      "Lezioni private, uno a uno: un trainer tutto per te, programma su misura, tecnica corretta.",
     cta: { label: "Conosci il team", href: "#team" },
     kind: "photo",
     image: {
@@ -231,13 +232,22 @@ export const services: Service[] = [
     },
   },
   {
-    id: "yoga",
-    name: "Yoga",
+    id: "boxe",
+    name: "Boxe",
     description:
-      "Mobilità, respiro, equilibrio. Il complemento perfetto all'allenamento con i pesi.",
-    cta: { label: "Scopri lo yoga", href: "/yoga" },
+      "Lezioni di gruppo con il coach: tecnica, colpi e fiato. Lunedì, mercoledì e venerdì sera.",
+    cta: { label: "Vedi gli orari", href: "/#orari?corso=boxe" },
     kind: "type",
-    tint: "warm",
+    tint: "red",
+  },
+  {
+    id: "pilates",
+    name: "Pilates",
+    description:
+      "Core, postura e controllo. Pilates e Yogalates dal lunedì al venerdì: il complemento perfetto ai pesi.",
+    cta: { label: "Scopri il Pilates", href: "/pilates" },
+    kind: "type",
+    tint: "cool",
   },
   {
     id: "nutrizione",
@@ -307,7 +317,7 @@ export function isPlaceholder(value: string | undefined): boolean {
 // ---------------------------------------------------------------------------
 export type QuizGoal = "dimagrimento" | "forza" | "ipertrofia" | "benessere";
 export type QuizExperience = "principiante" | "intermedio" | "esperto";
-export type QuizPreference = "sala" | "functional" | "personal" | "yoga";
+export type QuizPreference = "sala" | "functional" | "personal" | "pilates";
 export type TeamTag = QuizGoal | QuizExperience | "tonificazione" | "functional" | "resistenza";
 
 export type Trainer = {
@@ -410,7 +420,7 @@ export const quiz = {
         { value: "sala", label: "Da solo, con un programma", icon: "solo" },
         { value: "functional", label: "In gruppo, con energia", icon: "group" },
         { value: "personal", label: "Seguito uno a uno", icon: "coach" },
-        { value: "yoga", label: "Con calma, mobilità e respiro", icon: "breath" },
+        { value: "pilates", label: "Con calma, controllo e respiro", icon: "breath" },
       ],
     },
   ],
@@ -419,7 +429,7 @@ export const quiz = {
     sala: "sala-pesi",
     functional: "functional-training",
     personal: "personal-training",
-    yoga: "yoga",
+    pilates: "pilates",
   } satisfies Record<QuizPreference, string>,
   /** short labels used in the explanation and the WhatsApp message */
   goalLabel: {
@@ -437,14 +447,14 @@ export const quiz = {
     sala: "da solo con un programma",
     functional: "in gruppo",
     personal: "uno a uno",
-    yoga: "con calma",
+    pilates: "con calma",
   } satisfies Record<QuizPreference, string>,
   /** Explanation, line 1: by preference; {goal} = "per perdere peso" etc. */
   preferenceLine: {
     sala: "In sala pesi segui un programma su misura {goal}, ai tuoi orari e con i trainer sempre a portata di mano.",
     functional: "Le lezioni di functional sono il modo più coinvolgente {goal}: allenamenti di gruppo, intensi e mai uguali.",
     personal: "Con il personal training hai un trainer tutto per te {goal}, con un programma costruito sui tuoi tempi.",
-    yoga: "Lo yoga lavora su mobilità, respiro ed equilibrio: la base giusta {goal}, al tuo ritmo.",
+    pilates: "Il Pilates lavora su core, postura e respiro: la base giusta {goal}, al tuo ritmo.",
   } satisfies Record<QuizPreference, string>,
   goalPhrase: {
     dimagrimento: "per perdere peso",
@@ -493,7 +503,8 @@ export const LEVEL_LABEL: Record<ClassLevel, string> = {
 export const schedule: { isExample: boolean; categories: ScheduleCategory[]; classes: GymClass[] } = {
   // Real timetable, transcribed from "IRONFIT CORSI" (PDF from the gym, Oct 2026).
   // Course names as written there. Coaches and levels are not on the sheet:
-  // add `coach` / `level` once known. Saturday: no classes on the sheet.
+  // add `coach` / `level` once known. No classes on Saturday or Sunday
+  // (confirmed by the gym): the sala is open, the courses are Mon–Fri.
   isExample: false,
   categories: [
     // Crosstraining happens in the functional area: same amber as the WOD.
@@ -582,7 +593,18 @@ export const gallery: GalleryImage[] = [
 // are shown on the page but excluded from the FAQPage JSON-LD until confirmed.
 // Links: [testo](#anchor) — rendered as real anchors.
 // ---------------------------------------------------------------------------
-const continuato = gym.openingHours.every((s) => s.opens <= "09:00" && s.closes >= "21:00");
+const DAY_IT: Record<DayCode, string> = {
+  Mo: "lunedì", Tu: "martedì", We: "mercoledì", Th: "giovedì", Fr: "venerdì", Sa: "sabato", Su: "domenica",
+};
+const hhmm = (t: string) => t.replace(/^0/, "");
+// "dal lunedì al venerdì 8:30–22:00, sabato 9:00–14:00, domenica 9:00–13:00"
+const hoursSentence = gym.openingHours
+  .map((s) => {
+    const days =
+      s.days.length > 1 ? `dal ${DAY_IT[s.days[0]]} al ${DAY_IT[s.days[s.days.length - 1]]}` : DAY_IT[s.days[0]];
+    return `${days} ${hhmm(s.opens)}–${hhmm(s.closes)}`;
+  })
+  .join(", ");
 
 export const faq: { q: string; a: string }[] = [
   {
@@ -591,7 +613,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Serve il certificato medico?",
-    a: "Per iscriversi serve un certificato medico per attività sportiva non agonistica in corso di validità. Puoi portarlo al momento dell'iscrizione. [DA CONFERMARE]",
+    a: "Sì, il certificato medico è obbligatorio per allenarsi a IRONFIT. Se hai dubbi su quale ti serve, scrivici su WhatsApp prima di passare.",
   },
   {
     q: "Non mi sono mai allenato: è un problema?",
@@ -602,12 +624,12 @@ export const faq: { q: string; a: string }[] = [
     a: "In sala pesi ti alleni con il tuo programma, ai tuoi orari, su macchinari Panatta, manubri e bilancieri. Il functional training è una lezione di gruppo guidata da un coach, con esercizi a corpo libero, bilancieri, kettlebell e vogatori: intensa e sempre diversa. Vedi [i corsi in calendario](#orari).",
   },
   {
-    q: "Posso fare solo yoga o solo functional?",
-    a: "Sì, puoi scegliere un abbonamento solo per i corsi che ti interessano, senza la sala pesi. [DA CONFERMARE]",
+    q: "Posso fare solo i corsi?",
+    a: "Sì, puoi scegliere un abbonamento solo per i corsi che ti interessano (Functional, Pilates, Boxe), senza la sala pesi. [DA CONFERMARE]",
   },
   {
     q: "Avete il personal trainer?",
-    a: "Sì. Puoi allenarti uno a uno con un trainer, con un programma costruito su di te e obiettivi misurabili. [Conosci il team](#team) e scegli con chi iniziare.",
+    a: "Sì, facciamo personal training privato: lezioni uno a uno con un trainer, con un programma costruito su di te. [Conosci il team](#team) e scegli con chi iniziare.",
   },
   {
     q: "Offrite consulenze di nutrizione?",
@@ -615,9 +637,11 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Quali sono gli orari?",
-    a: continuato
-      ? "La sala è aperta con orario continuato. Trovi gli orari giorno per giorno e il calendario dei corsi nella sezione [Orari](#orari)."
-      : "Trovi gli orari giorno per giorno e il calendario dei corsi nella sezione [Orari](#orari).",
+    a: `La sala è aperta ${hoursSentence}. Trovi il calendario dei corsi nella sezione [Orari](#orari).`,
+  },
+  {
+    q: "Ci sono corsi nel weekend?",
+    a: "No: i corsi (Functional, Pilates, Yogalates e Boxe) sono dal lunedì al venerdì. Il sabato e la domenica mattina la sala è aperta per allenarti da solo o con il tuo trainer. Vedi [il calendario](#orari).",
   },
   {
     q: "C'è parcheggio?",
@@ -632,22 +656,22 @@ export const faq: { q: string; a: string }[] = [
 export const needsConfirmation = (text: string) => text.includes("[DA CONFERMARE]");
 
 // ---------------------------------------------------------------------------
-// Service pages: /yoga and /nutrizione. General copy (benefits, focus areas)
+// Service pages: /pilates and /nutrizione. General copy (benefits, focus areas)
 // is editorial and should be approved by the gym; anything about how the gym
 // actually works is flagged `confirmed: false` and shown as "indicativo".
 // ---------------------------------------------------------------------------
-export const yogaPage = {
-  whatsappMessage: "Ciao! Vorrei provare una lezione di yoga a IRONFIT.",
+export const pilatesPage = {
+  whatsappMessage: "Ciao! Vorrei provare una lezione di Pilates a IRONFIT.",
   benefits: [
-    { title: "Mobilità", text: "Più ampiezza di movimento: squat più profondi, spalle più libere, meno rigidità dopo i pesi." },
-    { title: "Respiro", text: "Impari a respirare sotto sforzo e a calmarti dopo. Serve in sala, serve fuori." },
-    { title: "Recupero", text: "Una sessione lenta tra un allenamento intenso e l'altro: il corpo recupera, la testa si svuota." },
-    { title: "Controllo", text: "Equilibrio, stabilità e core: più consapevolezza del corpo, meno movimenti sbagliati." },
+    { title: "Core", text: "Addominali profondi e stabilità del tronco: la base di ogni squat, stacco e salto." },
+    { title: "Postura", text: "Schiena più forte, spalle più aperte, meno fastidi dopo una giornata seduto." },
+    { title: "Mobilità", text: "Più ampiezza di movimento e meno rigidità, senza forzare le articolazioni." },
+    { title: "Respiro", text: "Ogni movimento segue il respiro: impari a controllarlo sotto sforzo e a calmarti dopo." },
   ],
   audience: [
     { title: "Chi si allena con i pesi", text: "Il complemento che ti mancava per muoverti meglio e recuperare prima." },
-    { title: "Chi parte da zero", text: "Si comincia con calma, una posizione alla volta. Nessuno ti giudica." },
-    { title: "Chi vuole stare meglio", text: "Un'ora per te: respiro lento, telefono lontano, schiena che ringrazia." },
+    { title: "Chi parte da zero", text: "Si comincia con calma, un esercizio alla volta. Nessuno ti giudica." },
+    { title: "Chi vuole stare meglio", text: "Un'ora per te: movimenti controllati, telefono lontano, schiena che ringrazia." },
   ],
 };
 

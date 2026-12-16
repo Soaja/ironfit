@@ -19,7 +19,7 @@ Vedi anche `TODO.md` (dati mancanti, prossimi passi, problemi noti).
 - `lib/` — funzioni pure testate: `schedule.ts` (orari, Europe/Rome via Intl, .ics, next class, summarizeHours), `contact.ts` (link, NAP, validazione form, rate limit, email), `recommend.ts` (quiz), `content.ts` (FAQ link, stelle, JSON-LD FAQ), `workoutTimer.ts`, `wod.ts`.
 - `app/page.tsx` — ordine sezioni. `app/layout.tsx` — font, metadata, JSON-LD ExerciseGym + FAQPage, script intro.
 - `app/api/contact/route.ts` — form → Resend. `app/privacy`, `app/cookie` — pagine legali (shell).
-- `app/yoga`, `app/nutrizione` — pagine servizio: `components/sub/` (SubPageShell con `--accent`, SubHero, SubSection) + contenuti in `yogaPage` / `nutritionPage` (gym.ts).
+- `app/pilates`, `app/nutrizione` — pagine servizio: `components/sub/` (SubPageShell con `--accent`, SubHero, SubSection) + contenuti in `pilatesPage` / `nutritionPage` (gym.ts). `/yoga` → redirect 308 a `/pilates` (next.config.ts).
 - `components/` — una sezione per file (Hero, Services, Functional, Team, Percorso, Orari, Galleria, Recensioni, Faq, FinalCta, Contatti, Footer, MobileActionBar…). Client solo dove serve interazione.
 - `components/LedLines.tsx` — coordinate `LED_SEGMENTS` tracciate sulle vere strisce LED del soffitto (master 2560×1920).
 
@@ -57,7 +57,7 @@ Vedi anche `TODO.md` (dati mancanti, prossimi passi, problemi noti).
 | Header | ✅ | hide-on-scroll, menu mobile con focus trap |
 | Hero | ✅ | intro "Accendi le luci", LED tracciati, status aperto/chiuso |
 | Trust bar | ✅ | numeri placeholder (count-up solo con numeri reali) |
-| Servizi | ✅ | pannelli desktop / carousel mobile |
+| Servizi | ✅ | pannelli desktop / carousel mobile; 7 servizi (Boxe → `/#orari?corso=boxe`) |
 | Functional + WOD | ✅ | timer 7 segmenti, WOD in gym.ts (aggiornare a mano) |
 | Team | ✅ | flip card, dati trainer placeholder |
 | Quiz "Trova il tuo percorso" | ✅ | `lib/recommend.ts`, 48 combinazioni testate |
@@ -71,7 +71,7 @@ Vedi anche `TODO.md` (dati mancanti, prossimi passi, problemi noti).
 | Mobile sticky bar | ✅ | |
 | /privacy | 🟡 | shell con placeholder testo, noindex (`legal.pagesReady`) |
 | /cookie | 🟡 | come /privacy |
-| /yoga | ✅ | accento salvia #5FBFA3, "Respira con noi" (box breathing, `lib/breath.ts`), lezioni Yogalates + Pilates da `schedule` |
+| /pilates | ✅ | accento lavanda #B39DDB, "Respira con noi" (box breathing, `lib/breath.ts`), lezioni Pilates + Yogalates da `schedule`. Niente yoga: corsi solo Pilates, Boxe, Functional (cliente, ott 2026) |
 | /nutrizione | ✅ | accento rosso, selettore obiettivi (tabs), 3 passi "indicativo" (`nutritionPage.stepsConfirmed`) |
 
 **Prezzi: rimossa per scelta del cliente** (nessuna sezione, nessun link). Non ricrearla.

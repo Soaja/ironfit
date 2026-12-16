@@ -10,7 +10,7 @@ const NAV = [
   ...navLinks.map((l) => ({ href: `/#${l.id}`, label: l.label })),
   { href: "/#galleria", label: "Galleria" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/yoga", label: "Yoga" },
+  { href: "/pilates", label: "Pilates" },
   { href: "/nutrizione", label: "Nutrizione" },
 ];
 

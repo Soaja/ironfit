@@ -39,7 +39,7 @@ test("links never contain placeholders", () => {
   assert.ok(mapsEmbedUrl("IRONFIT", addr, noGeo).endsWith("&z=16&output=embed"));
 });
 
-const ok = { name: "Giulia", contact: "giulia@example.it", interest: "Yoga", message: "Ciao", privacy: true };
+const ok = { name: "Giulia", contact: "giulia@example.it", interest: "Pilates", message: "Ciao", privacy: true };
 
 test("validateContact accepts email or phone", () => {
   const e = validateContact(ok);
@@ -50,7 +50,7 @@ test("validateContact accepts email or phone", () => {
 });
 
 test("validateContact rejects with Italian messages", () => {
-  const r = validateContact({ name: "G", contact: "giulia@", interest: "Boxe", message: "x".repeat(2001), privacy: false });
+  const r = validateContact({ name: "G", contact: "giulia@", interest: "Zumba", message: "x".repeat(2001), privacy: false });
   assert.ok(!r.ok);
   if (!r.ok) {
     assert.deepEqual(Object.keys(r.errors).sort(), ["contact", "interest", "message", "name", "privacy"]);
@@ -87,7 +87,7 @@ test("email template escapes input and sets reply-to only for emails", () => {
 
 test("WhatsApp fallback text carries the form contents", () => {
   assert.equal(
-    contactWhatsappText({ name: "Giulia", contact: "333 1234567", interest: "Yoga", message: "Orari?" }),
-    "Ciao IRONFIT! Sono Giulia.\nMi interessa: Yoga.\nOrari?\nContatto: 333 1234567",
+    contactWhatsappText({ name: "Giulia", contact: "333 1234567", interest: "Pilates", message: "Orari?" }),
+    "Ciao IRONFIT! Sono Giulia.\nMi interessa: Pilates.\nOrari?\nContatto: 333 1234567",
   );
 });

@@ -770,7 +770,7 @@ body {
   }
 }
 
-/* Typographic cards (Yoga, Nutrizione) */
+/* Typographic cards (Boxe, Pilates, Nutrizione) */
 .type-art {
   position: absolute;
   inset: 0;
@@ -778,9 +778,9 @@ body {
   background: #141414;
 }
 
-.type-art[data-tint="warm"] {
+.type-art[data-tint="cool"] {
   background:
-    radial-gradient(120% 80% at 75% 15%, rgb(255 168 96 / 0.11), rgb(255 168 96 / 0) 60%),
+    radial-gradient(120% 80% at 75% 15%, rgb(179 157 219 / 0.13), rgb(179 157 219 / 0) 60%),
     #141414;
 }
 
@@ -2487,7 +2487,7 @@ select.cf-input {
   }
 }
 
-/* ---------- Service pages (/yoga, /nutrizione) ---------- */
+/* ---------- Service pages (/pilates, /nutrizione) ---------- */
 .subpage {
   --accent: var(--color-iron-red);
   background: var(--color-iron-black);
@@ -2600,7 +2600,7 @@ select.cf-input {
 .sub-calm {
   background:
     radial-gradient(70% 60% at 85% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
-    #0d100f;
+    #0f0e11;
 }
 
 .sub-warm {
@@ -2709,16 +2709,6 @@ select.cf-input {
 .breath-step[data-active="true"] {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
-/* yoga classes */
-.yoga-class {
-  padding: 22px 22px 24px;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-left: 3px solid var(--accent);
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
-    #121212;
 }
 
 /* nutrition goals */
@@ -3048,15 +3038,15 @@ html[data-intro="fade"] :is([data-reveal], .hero-line-inner) {
   outline-color: #fff;
 }
 
-/* /yoga: mind-body classes grouped by day */
-.yoga-day {
+/* /pilates: mind-body classes grouped by day */
+.pilates-day {
   padding: 22px 18px 18px;
   border: 1px solid rgb(255 255 255 / 0.08);
   border-top: 2px solid var(--accent);
   background: #121212;
 }
 
-.yoga-slot {
+.pilates-slot {
   display: flex;
   min-height: 56px;
   align-items: center;
@@ -3067,7 +3057,7 @@ html[data-intro="fade"] :is([data-reveal], .hero-line-inner) {
   transition: background-color 0.2s ease;
 }
 
-.yoga-slot:hover {
+.pilates-slot:hover {
   background: rgb(255 255 255 / 0.07);
 }
 

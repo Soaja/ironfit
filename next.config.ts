@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1600, 1920, 2048, 2560],
     minimumCacheTTL: 2678400,
   },
+  // The gym runs Pilates/Yogalates, not yoga: the old page moved to /pilates.
+  async redirects() {
+    return [{ source: "/yoga", destination: "/pilates", permanent: true }];
+  },
 };
 
 export default nextConfig;

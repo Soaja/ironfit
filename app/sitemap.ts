@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${gym.url}${gym.images.hero}`],
     },
-    ...(["yoga", "nutrizione"] as const).map((p) => ({
+    ...(["pilates", "nutrizione"] as const).map((p) => ({
       url: `${gym.url}/${p}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

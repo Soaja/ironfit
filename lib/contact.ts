@@ -64,7 +64,7 @@ export function mapsEmbedUrl(name: string, a: PostalAddressData, geo: { lat: str
 }
 
 // ------------------------------------------------------ contact form -------
-export const INTERESTS = ["Prova gratuita", "Personal training", "Functional", "Yoga", "Nutrizione", "Altro"] as const;
+export const INTERESTS = ["Prova gratuita", "Personal training", "Functional", "Pilates", "Boxe", "Nutrizione", "Altro"] as const;
 export type Interest = (typeof INTERESTS)[number];
 
 export type ContactInput = {

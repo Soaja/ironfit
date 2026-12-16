@@ -5,7 +5,7 @@ import { LED_SEGMENTS } from "../LedLines";
 type Props = {
   /** giant outlined background word */
   word: string;
-  /** eyebrow, part of the H1 (keyword for SEO, e.g. "Yoga a Ribera") */
+  /** eyebrow, part of the H1 (keyword for SEO, e.g. "Pilates a Ribera") */
   eyebrow: string;
   lines: [string, string];
   text: string;
