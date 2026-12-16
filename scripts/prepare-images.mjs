@@ -26,7 +26,7 @@ function redness(r, g, b) {
   return hueW * smoothstep(0.28, 0.5, s) * smoothstep(0.1, 0.22, v);
 }
 
-async function grade(input, { width, height, vignette = 0.58 }) {
+async function grade(input, { width, height, vignette = 0.58, keepRed = true }) {
   const { data, info } = await input.raw().toBuffer({ resolveWithObject: true });
   const { channels } = info;
   const cx = width / 2;
@@ -41,7 +41,7 @@ async function grade(input, { width, height, vignette = 0.58 }) {
       let g = data[i + 1] / 255;
       let b = data[i + 2] / 255;
 
-      const red = redness(r, g, b);
+      const red = keepRed ? redness(r, g, b) : 0;
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
       // Saturation: ~monochrome everywhere, reds kept and pushed a touch.
@@ -77,10 +77,10 @@ async function grade(input, { width, height, vignette = 0.58 }) {
   return sharp(data, { raw: { width, height, channels } });
 }
 
-async function master(width, height, fit, src = SRC, vignette) {
+async function master(width, height, fit, src = SRC, vignette, keepRed) {
   const resized = sharp(src).rotate().resize({ width, height, fit, position: "centre" }).removeAlpha();
   const { info } = await resized.clone().raw().toBuffer({ resolveWithObject: true });
-  return grade(resized, { width: info.width, height: info.height, vignette });
+  return grade(resized, { width: info.width, height: info.height, vignette, keepRed });
 }
 
 await (await master(2560, undefined, "inside"))
@@ -98,10 +98,17 @@ const SERVICES = {
   "macchinari-panatta": "public/images/sala-deo-2/sala/sala-09.jpg",
   "functional-training": "public/images/functional/functional-04.jpg",
   "personal-training": "public/images/coaching/coaching-03.jpg",
+  // TEMPORARY stock photos (Unsplash License, see assets/stock/README.md):
+  // replace with real IRONFIT photos as soon as the gym sends them.
+  boxe: "assets/stock/boxe-unsplash-nHDTLmC2kXQ.jpg",
+  // Orange leggings would only half survive the red pass: fully greyscale.
+  pilates: "assets/stock/pilates-unsplash-VtCaDJ-WfOA.jpg",
+  nutrizione: "assets/stock/nutrizione-unsplash-PRPJcBFP9rk.jpg",
 };
+const NO_RED = new Set(["pilates"]);
 for (const [id, src] of Object.entries(SERVICES)) {
   const { width } = await sharp(src).metadata();
-  await (await master(Math.min(1600, width), undefined, "inside", src, 0.32))
+  await (await master(Math.min(1600, width), undefined, "inside", src, 0.32, !NO_RED.has(id)))
     .jpeg({ quality: 82, mozjpeg: true })
     .toFile(`public/images/services/${id}.jpg`);
 }

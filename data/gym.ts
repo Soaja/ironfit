@@ -139,7 +139,7 @@ export const gym = {
     { value: "600", unit: "m²", label: "di spazio, tra indoor e outdoor" },
     { value: "5", label: "trainer qualificati" },
     { value: "7", unit: "giorni su 7", label: "aperti per te" },
-  ] satisfies Stat[],
+  ] satisfies Stat[] as Stat[],
 
   // Google Business Profile reviews — copy the real values, NEVER estimate.
   // Leave googleRating/googleCount undefined until known; items start empty.
@@ -236,8 +236,9 @@ export const services: Service[] = [
     description:
       "Lezioni di gruppo con il coach: tecnica, colpi e fiato. Lunedì, mercoledì e venerdì sera.",
     cta: { label: "Vedi gli orari", href: "/#orari?corso=boxe" },
-    kind: "type",
-    tint: "red",
+    // TEMPORARY stock photo (assets/stock/README.md): replace with a real one.
+    kind: "photo",
+    image: { src: "/images/services/boxe.jpg", alt: "Pugile con i guantoni che colpisce il sacco durante un allenamento di boxe" },
   },
   {
     id: "pilates",
@@ -245,8 +246,9 @@ export const services: Service[] = [
     description:
       "Core, postura e controllo. Pilates e Yogalates dal lunedì al venerdì: il complemento perfetto ai pesi.",
     cta: { label: "Scopri il Pilates", href: "/pilates" },
-    kind: "type",
-    tint: "cool",
+    // TEMPORARY stock photo (assets/stock/README.md): replace with a real one.
+    kind: "photo",
+    image: { src: "/images/services/pilates.jpg", alt: "Donna che fa un esercizio per gli addominali sul tappetino" },
   },
   {
     id: "nutrizione",
@@ -254,8 +256,13 @@ export const services: Service[] = [
     description:
       "Un piano alimentare costruito su di te, per far rendere ogni allenamento.",
     cta: { label: "Scopri la nutrizione", href: "/nutrizione" },
-    kind: "type",
-    tint: "red",
+    // TEMPORARY stock photo (assets/stock/README.md): replace with a real one.
+    kind: "photo",
+    image: {
+      src: "/images/services/nutrizione.jpg",
+      alt: "Contenitori con pasti preparati: riso, verdure, pomodori e fagioli",
+      portrait: true,
+    },
   },
 ];
 

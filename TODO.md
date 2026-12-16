@@ -57,7 +57,7 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 - [ ] Approvare i testi editoriali (benefici Pilates, "per chi è", obiettivi e focus nutrizione) in `yogaPage` / `nutritionPage`
 - [ ] Confermare il percorso nutrizione (3 passi) → `nutritionPage.stepsConfirmed = true`
 - [ ] Chi segue la nutrizione (nome/qualifica del professionista)? Oggi non mostrato
-- [ ] Foto reali di una lezione di Pilates e di Boxe (oggi le card sono solo tipografiche)
+- [ ] Foto reali di Boxe, Pilates e Nutrizione: oggi nei Servizi ci sono foto stock Unsplash PROVVISORIE (`assets/stock/README.md`)
 
 ## Prossimi passi tecnici
 1. Completare le pagine legali appena arriva il testo.
