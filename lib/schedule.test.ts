@@ -52,8 +52,8 @@ test("nextClass: later today, tomorrow, after the weekend, and wrap to next week
   assert.equal(formatUntil(n.minutesUntil, n.dayOffset, n.cls.day, n.cls.start), "Tra 45 min");
 
   n = nextClass(MON_2230, schedule.classes, TZ)!;
-  assert.equal(n.cls.id, "mar-yogalates");
-  assert.equal(formatUntil(n.minutesUntil, n.dayOffset, n.cls.day, n.cls.start), "Domani alle 08:30");
+  assert.equal(n.cls.id, "mar-pilates-1700");
+  assert.equal(formatUntil(n.minutesUntil, n.dayOffset, n.cls.day, n.cls.start), "Domani alle 17:00");
 
   // Saturday has no classes on the sheet -> Monday 09:30
   n = nextClass(SAT_1300, schedule.classes, TZ)!;
@@ -69,11 +69,11 @@ test("nextClass: later today, tomorrow, after the weekend, and wrap to next week
   assert.equal(nextClass(MON_1815, [], TZ), null);
 });
 
-test("schedule matches the gym sheet: 31 classes, Mon–Fri, nothing on weekends", () => {
-  assert.equal(schedule.classes.length, 31);
+test("schedule matches the gym sheet: 29 classes, Mon–Fri, nothing on weekends", () => {
+  assert.equal(schedule.classes.length, 29);
   assert.ok(schedule.classes.every((c) => c.day >= 1 && c.day <= 5));
   const count = (cat: string) => schedule.classes.filter((c) => c.category === cat).length;
-  assert.deepEqual([count("crosstraining"), count("pilates"), count("yogalates"), count("boxe")], [15, 11, 2, 3]);
+  assert.deepEqual([count("crosstraining"), count("pilates"), count("boxe")], [15, 11, 3]);
 });
 
 test("formatUntil", () => {

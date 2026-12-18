@@ -13,7 +13,7 @@ const description = services.find((s) => s.id === "pilates")!.description;
 
 export const metadata: Metadata = {
   title: "Pilates a Ribera | IRONFIT – Core, postura, controllo",
-  description: `Pilates e Yogalates a Ribera da IRONFIT. ${description} Orari e prenotazione su WhatsApp.`.slice(0, 155),
+  description: `Pilates a Ribera da IRONFIT. ${description} Orari e prenotazione su WhatsApp.`.slice(0, 155),
   alternates: { canonical: "/pilates" },
   openGraph: { url: "/pilates", title: "Pilates a Ribera | IRONFIT", description },
 };
@@ -62,9 +62,9 @@ export default function PilatesPage() {
 
       <SubSection
         id="orari-pilates"
-        eyebrow="Orari · Pilates e Yogalates"
+        eyebrow="Orari · Pilates"
         title={["Trova il tuo", "momento."]}
-        intro="Pilates e Yogalates, dal lunedì al venerdì: scegli una lezione e prenota il posto su WhatsApp, ti rispondiamo noi."
+        intro="Pilates dal lunedì al venerdì: scegli una lezione e prenota il posto su WhatsApp, ti rispondiamo noi."
         aside={
           schedule.isExample ? (
             <p className="mt-4 inline-flex border border-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">

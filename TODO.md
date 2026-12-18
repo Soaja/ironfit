@@ -25,7 +25,7 @@ Tutti i valori si inseriscono in `data/gym.ts` (unica fonte di verità).
 - [ ] Coach e livello per ogni lezione (non presenti nel PDF) → `coach` / `level` in `schedule.classes`
 - [x] Sabato (e domenica): nessun corso, confermato
 - [x] Corsi "al momento solo Pilates, Boxe e Functional": niente yoga → /yoga diventa /pilates (redirect 308), Boxe aggiunta ai Servizi
-- [ ] Yogalates (2 lezioni nel PDF, mar/gio 8:30) si fa ancora? Il cliente ha nominato solo Pilates, Boxe e Functional
+- [x] Yogalates rimosso: il palinsesto Instagram (2 ott 2026) ha solo Crosstraining, Pilates, Boxe
 - [ ] Nutrizione: il servizio esiste davvero? Non era tra quelli nominati dal cliente
 - [ ] WOD del giorno: chi lo aggiorna e come (oggi a mano in `gym.wod`)
 

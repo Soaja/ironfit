@@ -244,7 +244,7 @@ export const services: Service[] = [
     id: "pilates",
     name: "Pilates",
     description:
-      "Core, postura e controllo. Pilates e Yogalates dal lunedì al venerdì: il complemento perfetto ai pesi.",
+      "Core, postura e controllo. Pilates dal lunedì al venerdì: il complemento perfetto ai pesi.",
     cta: { label: "Scopri il Pilates", href: "/pilates" },
     // TEMPORARY stock photo (assets/stock/README.md): replace with a real one.
     kind: "photo",
@@ -526,7 +526,8 @@ export const LEVEL_LABEL: Record<ClassLevel, string> = {
 };
 
 export const schedule: { isExample: boolean; categories: ScheduleCategory[]; classes: GymClass[] } = {
-  // Real timetable, transcribed from "IRONFIT CORSI" (PDF from the gym, Oct 2026).
+  // Real timetable: "I NOSTRI CORSI" (ironfit_ribera Instagram, 2 Oct 2026),
+  // the complete list. Yogalates from the earlier PDF is gone.
   // Course names as written there. Coaches and levels are not on the sheet:
   // add `coach` / `level` once known. No classes on Saturday or Sunday
   // (confirmed by the gym): the sala is open, the courses are Mon–Fri.
@@ -535,13 +536,9 @@ export const schedule: { isExample: boolean; categories: ScheduleCategory[]; cla
     // Crosstraining happens in the functional area: same amber as the WOD.
     { id: "crosstraining", label: "Crosstraining", color: "#F28C28" },
     { id: "pilates", label: "Pilates", color: "#B39DDB" }, // lavender, 7.8:1 on #141414
-    { id: "yogalates", label: "Yogalates", color: "#5FBFA3" }, // sage = yoga colour
     { id: "boxe", label: "Boxe", color: "#D7192A" },
   ],
   classes: [
-    // 08:30–09:30
-    { id: "mar-yogalates", day: 2, start: "08:30", end: "09:30", name: "Yogalates", category: "yogalates" },
-    { id: "gio-yogalates", day: 4, start: "08:30", end: "09:30", name: "Yogalates", category: "yogalates" },
     // 09:30–10:30
     { id: "lun-cross-0930", day: 1, start: "09:30", end: "10:30", name: "Crosstraining", category: "crosstraining" },
     { id: "mer-cross-0930", day: 3, start: "09:30", end: "10:30", name: "Crosstraining", category: "crosstraining" },
@@ -666,7 +663,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Ci sono corsi nel weekend?",
-    a: "No: i corsi (Functional, Pilates, Yogalates e Boxe) sono dal lunedì al venerdì. Il sabato e la domenica mattina la sala è aperta per allenarti da solo o con il tuo trainer. Vedi [il calendario](#orari).",
+    a: "No: i corsi (Crosstraining, Pilates e Boxe) sono dal lunedì al venerdì. Il sabato e la domenica mattina la sala è aperta per allenarti da solo o con il tuo trainer. Vedi [il calendario](#orari).",
   },
   {
     q: "C'è parcheggio?",

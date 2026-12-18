@@ -2,9 +2,9 @@ import { coachName, LEVEL_LABEL, schedule, whatsappHref } from "@/data/gym";
 import { bookingMessage, dayName, toMinutes } from "@/lib/schedule";
 import { WhatsAppIcon } from "../Icons";
 
-// Pilates + Yogalates classes from the same schedule as the homepage
+// Pilates classes from the same schedule as the homepage
 // calendar (gym.ts), grouped by day.
-const CATEGORIES = ["yogalates", "pilates"];
+const CATEGORIES = ["pilates"];
 
 export default function PilatesClasses() {
   const classes = schedule.classes
